@@ -1,7 +1,13 @@
 from google import genai
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+print(os.getenv("GEMINI_KEY"))
 
 client = genai.Client(
-    api_key="AIzaSyBjA34ENgeGNplvIqCP-qcH2fuMkqxdO7o"
+    api_key=os.getenv("GEMINI_KEY")
 )
 
 response = client.models.generate_content(
