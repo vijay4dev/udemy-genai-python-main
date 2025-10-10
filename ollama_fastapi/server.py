@@ -1,25 +1,26 @@
 from fastapi import FastAPI, Body
 from ollama import Client
+import requests
 
 app = FastAPI()
-client = Client(
-    host="http://localhost:11434",
-)
+client = Client(host="http://localhost:11434")
 
-@app.get("/")
-def read_root():
-    return {"Hello": "World"}
-
-@app.get("/contact-us")
-def read_root():
-    return {"email": "piyushgarg.dev@gmail.com"}
+def get_weather(city: str):
+    url = f"https://wttr.in/{city.lower()}?format=%C+%t"
+    response = requests.get(url)
+    if response.status_code == 200:
+        return f"The weather in {city} is {response.text.strip()}"
+    return "Couldn't fetch weather info."
 
 @app.post("/chat")
-def chat(
-        message: str = Body(..., description="The Message")
-):
-    response = client.chat(model="gemma:2b", messages=[
-        { "role": "user", "content":message  }
-    ])
+def chat(message: str = Body(...)):
+    if "weather" in message.lower():
+        city = message.split()[-1]  # last word as city name
+        return {"response": get_weather(city)}
 
-    return { "response": response.message.content }
+    response = client.chat(
+        model="gemma3:270m",
+        messages=[{"role": "user", "content": message}]
+    )
+
+    return {"response": response["message"]["content"]}
