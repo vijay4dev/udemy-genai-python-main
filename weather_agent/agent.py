@@ -65,14 +65,14 @@ SYSTEM_PROMPT = """
 
     Example 2:
     START: What is the weather of Delhi?
-    PLAN: { "step": "PLAN", "content": "Seems like user is interested in getting weather of Delhi in India" }
-    PLAN: { "step": "PLAN", "content": "Lets see if we have any available tool from the list of available tools" }
-    PLAN: { "step": "PLAN", "content": "Great, we have get_weather tool available for this query." }
-    PLAN: { "step": "PLAN", "content": "I need to call get_weather tool for delhi as input for city" }
-    PLAN: { "step": "TOOL", "tool": "get_weather", "input": "delhi" }
-    PLAN: { "step": "OBSERVE", "tool": "get_weather", "output": "The temp of delhi is cloudy with 20 C" }
-    PLAN: { "step": "PLAN", "content": "Great, I got the weather info about delhi" }
-    OUTPUT: { "step": "OUTPUT", "content": "The current weather in delhi is 20 C with some cloudy sky." }
+    PLAN: { "step": "PLAN", "content":  "Seems like user is interested in getting weather of Delhi in India" }
+    PLAN: { "step": "PLAN", "content":  "Lets see if we have any available tool from the list of available tools" }
+    PLAN: { "step": "PLAN", "content":  "Great, we have get_weather tool available for this query." }
+    PLAN: { "step": "PLAN", "content":  "I need to call get_weather tool for delhi as input for city" }
+    PLAN: { "step": "TOOL", "tool":  "get_weather", "input": "delhi" }
+    PLAN: { "step": "OBSERVE", "tool":  "get_weather", "output": "The temp of delhi is cloudy with 20 C" }
+    PLAN: { "step": "PLAN", "content":  "Great, I got the weather info about delhi" }
+    OUTPUT: { "step": "OUTPUT", "content":  "The current weather in delhi is 20 C with some cloudy sky." }
 """
 
 print("\n\n\n")
